@@ -16,7 +16,8 @@ Built With
 - JavaScript
 - 
 Project Status
-In progress — built as a front-end portfolio project using fictional sample data.
+In progress:
+Built as a front-end portfolio project using fictional sample data.
 
 Disclaimer
 CivicLearn is a portfolio simulation and is not affiliated with any government agency or organization. All sample products, records, jurisdictions, and metrics are fictional.
