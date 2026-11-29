@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivicLearn | Training Operations</title>
+<style>
+:root{--navy:#14243a;--blue:#315c91;--ink:#1f2937;--muted:#64748b;--line:#e5eaf1;--bg:#f4f7fb;--white:#fff;--teal:#167d79;--amber:#a96712;--red:#b43b43;--green:#26734d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+.shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{background:var(--navy);color:#eaf0f8;padding:25px 17px}.brand{font-size:20px;font-weight:750;letter-spacing:.2px;padding:4px 10px 28px}.brand small{display:block;color:#aebed2;font-size:11px;font-weight:500;margin-top:5px;letter-spacing:1.3px;text-transform:uppercase}.nav-label{font-size:10px;color:#91a4bc;text-transform:uppercase;letter-spacing:1.5px;padding:14px 11px 8px}.nav button{width:100%;border:0;background:transparent;color:#d8e2ef;text-align:left;padding:11px 12px;border-radius:8px;margin:2px 0;font-size:13px;cursor:pointer}.nav button.active,.nav button:hover{background:#263c58;color:white}.nav .ico{display:inline-block;width:24px;color:#9eb8d6}.sidebar-note{margin:35px 8px 0;padding:13px;border:1px solid #38506d;border-radius:9px;color:#b9c8d9;font-size:11px;line-height:1.5}
+main{padding:28px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:700}.top h1{font-size:26px;margin:6px 0 0;color:#17283e}.profile{font-size:12px;color:#526174;background:white;border:1px solid var(--line);border-radius:30px;padding:9px 14px}
+.page{display:none}.page.active{display:block}.intro{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 20px}.intro h2{font-size:18px;margin:0 0 5px}.intro p{font-size:13px;color:var(--muted);margin:0}.btn{border:0;border-radius:7px;background:var(--blue);color:white;padding:10px 14px;font-weight:650;font-size:12px;cursor:pointer}.btn.secondary{background:white;border:1px solid var(--line);color:#334155}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:17px}.card{background:white;border:1px solid var(--line);border-radius:11px;padding:17px;box-shadow:0 2px 8px #1b355208}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-num{font-size:27px;font-weight:750;margin:12px 0 4px;color:#17283e}.stat-foot{font-size:11px;color:var(--muted)}.stat-icon{width:30px;height:30px;border-radius:8px;background:#edf3fa;display:grid;place-items:center;color:var(--blue);font-weight:700}
+.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.card h3{font-size:14px;margin:0 0 15px}.bar-row{display:grid;grid-template-columns:110px 1fr 30px;align-items:center;gap:10px;margin:13px 0;font-size:11px;color:#526174}.bar{height:8px;background:#edf1f6;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:#4e78a8;border-radius:9px}.activity{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #edf0f4}.activity:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;background:#4c82ad;margin-top:5px;flex-shrink:0}.activity strong{font-size:12px;display:block}.activity small{font-size:10px;color:var(--muted)}
+.table-card{background:white;border:1px solid var(--line);border-radius:11px;overflow:hidden;margin-top:16px}.table-head{padding:17px 18px;display:flex;justify-content:space-between;align-items:center}.table-head h3{margin:0;font-size:14px}.filters{display:flex;gap:8px}.filters input,.filters select,.field{border:1px solid var(--line);border-radius:7px;padding:9px 10px;font-size:12px;background:white;color:#334155}.filters input{width:210px}table{border-collapse:collapse;width:100%;font-size:11px}th{text-align:left;color:#738196;background:#f8fafc;font-size:10px;text-transform:uppercase;letter-spacing:.6px;padding:11px 15px}td{padding:13px 15px;border-top:1px solid #edf0f4;color:#425168}td strong{color:#25364c;font-size:11px}.pill{display:inline-block;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:650;background:#eef3f8;color:#48617b}.pill.green{background:#e9f5ee;color:var(--green)}.pill.amber{background:#fff4e2;color:var(--amber)}.pill.red{background:#fbecee;color:var(--red)}
+.section-card{background:white;border:1px solid var(--line);border-radius:11px;padding:20px;margin-bottom:15px}.section-card h3{margin:0 0 6px;font-size:15px}.section-card p{margin:0 0 15px;color:var(--muted);font-size:12px;line-height:1.5}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.formrow{display:flex;flex-direction:column;gap:6px;margin:10px 0}.formrow label{font-size:11px;color:#526174;font-weight:650}.formrow input,.formrow select,.formrow textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:10px;font:12px inherit;color:#334155}.formrow textarea{min-height:75px;resize:vertical}.check{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:12px;color:#425168}.check input{accent-color:var(--blue)}.notice{background:#f0f5fa;border:1px solid #dce7f1;padding:12px;border-radius:8px;color:#49617a;font-size:11px;line-height:1.5;margin-top:14px}
+footer{text-align:center;color:#8a97a8;font-size:10px;padding:22px}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{padding:12px}.brand{padding:5px 8px 12px}.nav{display:flex;overflow:auto}.nav-label,.sidebar-note{display:none}.nav button{white-space:nowrap;width:auto}.grid2,.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}main{padding:22px 15px}.top{align-items:flex-start}.table-card{overflow:auto}.table-card table{min-width:680px}}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.intro{align-items:flex-start;gap:12px;flex-direction:column}.filters{flex-direction:column}.filters input{width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand">CivicLearn<small>Training operations</small></div>
+  <div class="nav-label">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
+    <button data-page="resources"><span class="ico">▤</span>Resource inventory</button>
+    <button data-page="audit"><span class="ico">✓</span>Content audit</button>
+    <button data-page="releases"><span class="ico">↻</span>Release impact</button>
+    <button data-page="qa"><span class="ico">☑</span>QA checklist</button>
+  </nav>
+  <div class="sidebar-note"><strong>Portfolio simulation</strong><br>All products, records, jurisdictions, and metrics shown here are fictional sample data.</div>
+</aside>
+<main>
+<header class="top"><div><div class="eyebrow">Training & documentation workspace</div><h1 id="pageTitle">Overview</h1></div><div class="profile">Portfolio demo&nbsp; · &nbsp;v1.0</div></header>
+
+<section class="page active" id="overview">
+  <div class="intro"><div><h2>Good morning. Here's your training snapshot.</h2><p>Monitor learning resources, audit issues, and software update impacts.</p></div><button class="btn" onclick="switchPage('resources')">View inventory →</button></div>
+  <div class="stats">
+    <div class="card"><div class="stat-top">Training resources <span class="stat-icon">▤</span></div><div class="stat-num" id="totalAssets">6</div><div class="stat-foot">Across 2 fictional products</div></div>
+    <div class="card"><div class="stat-top">Current resources <span class="stat-icon">✓</span></div><div class="stat-num" id="currentAssets">3</div><div class="stat-foot">Ready for learner use</div></div>
+    <div class="card"><div class="stat-top">Open audit findings <span class="stat-icon">!</span></div><div class="stat-num" id="openFindings">4</div><div class="stat-foot">Require review or action</div></div>
+    <div class="card"><div class="stat-top">Release impacts <span class="stat-icon">↻</span></div><div class="stat-num" id="releaseImpacts">4</div><div class="stat-foot">Mapped to training materials</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Resource health</h3>
+      <div class="bar-row"><span>Current</span><div class="bar"><span style="width:50%"></span></div><b>3</b></div>
+      <div class="bar-row"><span>Review needed</span><div class="bar"><span style="width:17%;background:#d49a43"></span></div><b>1</b></div>
+      <div class="bar-row"><span>Possible duplicate</span><div class="bar"><span style="width:17%;background:#8c9db1"></span></div><b>1</b></div>
+      <div class="bar-row"><span>Missing update</span><div class="bar"><span style="width:17%;background:#c56b72"></span></div><b>1</b></div>
+      <div class="notice">Portfolio insight: prioritize resources affected by the fictional CivicReg 2.4 release before lower-impact editorial improvements.</div>
+    </div>
+    <div class="card"><h3>Recent activity</h3>
+      <div class="activity"><span class="dot"></span><div><strong>Release REL-2.4 logged</strong><small>Nov 19 · CivicReg</small></div></div>
+      <div class="activity"><span class="dot" style="background:#d49a43"></span><div><strong>TR-002 flagged for review</strong><small>Nov 18 · Outdated navigation</small></div></div>
+      <div class="activity"><span class="dot" style="background:#26734d"></span><div><strong>Sample course drafted</strong><small>Nov 17 · CivicReg basics</small></div></div>
+      <div class="activity"><span class="dot" style="background:#8c9db1"></span><div><strong>Inventory created</strong><small>Nov 16 · 6 sample resources</small></div></div>
+    </div>
+  </div>
+  <div class="table-card"><div class="table-head"><h3>Priority items</h3><button class="btn secondary" onclick="switchPage('audit')">Open audit log</button></div>
+    <table><thead><tr><th>Resource</th><th>Issue</th><th>Priority</th><th>Status</th></tr></thead><tbody>
+      <tr><td><strong>TR-006 · Managing User Roles</strong></td><td>Missing release update</td><td><span class="pill red">Major</span></td><td><span class="pill amber">In progress</span></td></tr>
+      <tr><td><strong>TR-002 · Reviewing a Record</strong></td><td>Outdated navigation</td><td><span class="pill red">Major</span></td><td><span class="pill amber">Open</span></td></tr>
+      <tr><td><strong>TR-003 · Exporting a Report</strong></td><td>Caption review</td><td><span class="pill red">Major</span></td><td><span class="pill amber">Open</span></td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section class="page" id="resources">
+  <div class="intro"><div><h2>Training resource inventory</h2><p>Search and review the fictional catalog of learning assets.</p></div><button class="btn" onclick="alert('For this first demo, inventory rows are sample data. Next iteration: add/edit resource records.')">＋ Add resource</button></div>
+  <div class="table-card"><div class="table-head"><h3>All resources <span class="pill">6 assets</span></h3><div class="filters"><input id="resourceSearch" placeholder="Search title or ID…" oninput="filterResources()"><select id="statusFilter" onchange="filterResources()"><option value="">All statuses</option><option>Current</option><option>Review Needed</option><option>Possible Duplicate</option><option>Missing Update</option></select></div></div>
+  <table id="resourceTable"><thead><tr><th>Asset ID</th><th>Title</th><th>Product</th><th>Type</th><th>Version</th><th>Last reviewed</th><th>Status</th></tr></thead><tbody>
+  <tr><td>TR-001</td><td><strong>Finding a Record</strong></td><td>CivicReg</td><td>Quick Guide</td><td>1.0</td><td>Oct 01, 2026</td><td><span class="pill green">Current</span></td></tr>
+  <tr><td>TR-002</td><td><strong>Reviewing a Record</strong></td><td>CivicReg</td><td>Job Aid</td><td>0.8</td><td>Apr 10, 2025</td><td><span class="pill amber">Review Needed</span></td></tr>
+  <tr><td>TR-003</td><td><strong>Exporting a Report</strong></td><td>CivicResults</td><td>Video</td><td>1.2</td><td>Aug 15, 2026</td><td><span class="pill green">Current</span></td></tr>
+  <tr><td>TR-004</td><td><strong>Dashboard Overview</strong></td><td>CivicReg</td><td>Quick Guide</td><td>1.0</td><td>Jan 12, 2026</td><td><span class="pill">Possible Duplicate</span></td></tr>
+  <tr><td>TR-005</td><td><strong>CivicReg Dashboard Basics</strong></td><td>CivicReg</td><td>Quick Guide</td><td>1.1</td><td>Feb 03, 2026</td><td><span class="pill green">Current</span></td></tr>
+  <tr><td>TR-006</td><td><strong>Managing User Roles</strong></td><td>CivicReg</td><td>SOP</td><td>0.9</td><td>Feb 20, 2025</td><td><span class="pill red">Missing Update</span></td></tr>
+  </tbody></table></div>
+  <div class="notice">Inventory fields model a documentation workflow: asset ID, product, audience, version, review date, owner, and status. The underlying sample CSV is included in the starter kit.</div>
+</section>
+
+<section class="page" id="audit">
+  <div class="intro"><div><h2>Content audit</h2><p>Track quality issues and document corrective actions.</p></div><span class="pill amber">4 sample findings</span></div>
+  <div class="table-card"><div class="table-head"><h3>Audit findings log</h3></div><table><thead><tr><th>Finding</th><th>Asset</th><th>Issue</th><th>Severity</th><th>Recommended action</th><th>Status</th></tr></thead><tbody>
+  <tr><td>F-001</td><td>TR-002</td><td>Outdated</td><td><span class="pill red">Major</span></td><td>Update wording and screenshot</td><td><span class="pill amber">Open</span></td></tr>
+  <tr><td>F-002</td><td>TR-004</td><td>Possible duplicate</td><td><span class="pill">Minor</span></td><td>Compare scope with TR-005</td><td><span class="pill amber">Open</span></td></tr>
+  <tr><td>F-003</td><td>TR-003</td><td>Accessibility</td><td><span class="pill red">Major</span></td><td>Verify captions and transcript</td><td><span class="pill amber">Open</span></td></tr>
+  <tr><td>F-004</td><td>TR-006</td><td>Missing content</td><td><span class="pill red">Major</span></td><td>Add confirmation step and revise exercise</td><td><span class="pill amber">In progress</span></td></tr>
+  </tbody></table></div>
+  <div class="section-card" style="margin-top:16px"><h3>Audit method</h3><p>Each asset is checked for accuracy, currency, clarity, accessibility, duplication, and completeness. Findings include evidence, severity, recommended action, owner, due date, and status.</p><div class="two"><div><b style="font-size:12px">Severity definitions</b><p>Critical: learner could take materially incorrect action.<br>Major: important instruction or media is wrong or missing.<br>Minor: small clarity or formatting issue.</p></div><div><b style="font-size:12px">Completion rule</b><p>Resolve all critical and major findings, re-run QA, update the asset version, and record reviewer sign-off.</p></div></div></div>
+</section>
+
+<section class="page" id="releases">
+  <div class="intro"><div><h2>Release impact tracker</h2><p>Connect fictional software changes to training resources that may need updates.</p></div><span class="pill">REL-2.4 · Nov 01, 2026</span></div>
+  <div class="table-card"><div class="table-head"><h3>Release-to-training mapping</h3></div><table><thead><tr><th>Release</th><th>Product change</th><th>Asset</th><th>Impact</th><th>Action required</th><th>Status</th></tr></thead><tbody>
+  <tr><td>REL-2.4</td><td>Navigation label changed</td><td>TR-002</td><td><span class="pill red">High</span></td><td>Update screenshot and steps</td><td><span class="pill amber">Open</span></td></tr>
+  <tr><td>REL-2.4</td><td>Role page adds confirmation step</td><td>TR-006</td><td><span class="pill red">High</span></td><td>Revise SOP and exercise</td><td><span class="pill amber">In progress</span></td></tr>
+  <tr><td>REL-2.4</td><td>Dashboard adds a filter</td><td>TR-004</td><td><span class="pill">Low</span></td><td>Review optional note</td><td><span class="pill">Not started</span></td></tr>
+  <tr><td>REL-1.8</td><td>Export screen adds date range</td><td>TR-003</td><td><span class="pill amber">Medium</span></td><td>Update video and captions</td><td><span class="pill amber">Open</span></td></tr>
+  </tbody></table></div>
+  <div class="notice">Workflow: review release notes → identify affected workflows → map assets → assign an owner → update and QA content → publish a new version.</div>
+</section>
+
+<section class="page" id="qa">
+  <div class="intro"><div><h2>Quality assurance checklist</h2><p>Use this review before a training asset is marked ready for learners.</p></div><button class="btn secondary" onclick="resetChecks()">Reset checklist</button></div>
+  <div class="section-card"><h3>Review a training asset</h3><p>Check each item during your review. Your completion count updates as you go.</p><div id="checks">
+  <label class="check"><input type="checkbox"> Product and module names are correct</label>
+  <label class="check"><input type="checkbox"> Instructions match the stated workflow</label>
+  <label class="check"><input type="checkbox"> Version and release references are current</label>
+  <label class="check"><input type="checkbox"> Intended audience and prerequisites are clear</label>
+  <label class="check"><input type="checkbox"> Steps are numbered and actionable</label>
+  <label class="check"><input type="checkbox"> Links and screenshots have been checked</label>
+  <label class="check"><input type="checkbox"> Images have useful alt text</label>
+  <label class="check"><input type="checkbox"> No important information relies on color alone</label>
+  <label class="check"><input type="checkbox"> Spelling, grammar, and terminology are consistent</label>
+  <label class="check"><input type="checkbox"> Owner, version, and review date are recorded</label>
+  </div><div class="notice"><strong id="checkCount">0 of 10 checks complete</strong><div class="bar" style="margin-top:9px"><span id="checkBar" style="width:0%"></span></div><p style="margin:9px 0 0">A completed checklist supports review; it does not replace subject-matter approval.</p></div></div>
+</section>
+<footer>CivicLearn portfolio simulation · Fictional sample environment · Not affiliated with VR Systems</footer>
+</main>
+</div>
+<script>
+const titles={overview:"Overview",resources:"Resource inventory",audit:"Content audit",releases:"Release impact",qa:"QA checklist"};
+function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id];}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+function filterResources(){const q=document.getElementById('resourceSearch').value.toLowerCase(),s=document.getElementById('statusFilter').value;document.querySelectorAll('#resourceTable tbody tr').forEach(r=>{const txt=r.innerText.toLowerCase();const status=r.cells[6].innerText; r.style.display=(!q||txt.includes(q))&&(!s||status===s)?'':'none';});}
+function updateChecks(){const boxes=[...document.querySelectorAll('#checks input')],n=boxes.filter(b=>b.checked).length;document.getElementById('checkCount').textContent=`${n} of ${boxes.length} checks complete`;document.getElementById('checkBar').style.width=(n/boxes.length*100)+'%';}
+document.querySelectorAll('#checks input').forEach(b=>b.addEventListener('change',updateChecks));
+function resetChecks(){document.querySelectorAll('#checks input').forEach(b=>b.checked=false);updateChecks();}
+</script>
+</body></html>
